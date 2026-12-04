@@ -1,16 +1,19 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        count = {}
-
         if len(s) != len(t):
             return False
-        
-        for i in range(len(s)):
-            count[s[i]] = count.get(s[i] , 0) + 1
-            count[t[i]] = count.get(t[i] , 0) - 1
-        
-        for x in count.values():
-            if x != 0:
+        s = sorted(s)
+        t = sorted(t)
+        i , j = 0 , 0
+
+        while i < len(s) and j < len(t):
+            if s[i] == t[j]:
+                i +=1
+                j +=1
+            else : 
                 return False
         return True
+        
+
+        
         
